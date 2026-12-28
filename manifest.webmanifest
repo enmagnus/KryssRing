@@ -1,0 +1,17 @@
+{
+  "name": "Kryss & Ring",
+  "short_name": "Kryss & Ring",
+  "description": "Ett mobilanpassat Binairo-pussel med kryss och ringar.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f2ec",
+  "theme_color": "#173f35",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

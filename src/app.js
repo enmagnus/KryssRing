@@ -19,8 +19,6 @@ const elements = {
   check: document.querySelector('#check-button'),
   newPuzzle: document.querySelector('#new-puzzle-button'),
   fullscreen: document.querySelector('#fullscreen-button'),
-  fullscreenEnterIcon: document.querySelector('#fullscreen-enter-icon'),
-  fullscreenExitIcon: document.querySelector('#fullscreen-exit-icon'),
   help: document.querySelector('#help-button'),
   helpDialog: document.querySelector('#help-dialog'),
   winDialog: document.querySelector('#win-dialog'),
@@ -104,8 +102,6 @@ function renderFullscreen() {
   elements.fullscreen.setAttribute('aria-label', label);
   elements.fullscreen.setAttribute('aria-pressed', String(active));
   elements.fullscreen.title = label;
-  elements.fullscreenEnterIcon.hidden = active;
-  elements.fullscreenExitIcon.hidden = !active;
 }
 
 async function toggleFullscreen() {

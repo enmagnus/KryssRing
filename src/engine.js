@@ -11,13 +11,13 @@ export function rowsToBoard(rows) {
   return rows.join('').split('').map((cell) => cell === '.' ? EMPTY : cell);
 }
 
-export function boardToRows(board, size = 10) {
+export function boardToRows(board, size = 5) {
   return Array.from({ length: size }, (_, row) =>
     board.slice(row * size, row * size + size).map((cell) => cell || '.').join('')
   );
 }
 
-export function getMarkCounts(size = 10) {
+export function getMarkCounts(size = 5) {
   if (!Number.isInteger(size) || size < 5 || size % 5 !== 0) {
     throw new Error('Board size must be a positive multiple of five.');
   }
@@ -25,7 +25,7 @@ export function getMarkCounts(size = 10) {
   return { [K]: count, [H]: count, [ZERO]: count, [ONE]: count * 2 };
 }
 
-export function getLinePatterns(size = 10) {
+export function getLinePatterns(size = 5) {
   const target = getMarkCounts(size);
   if (patternCache.has(size)) return patternCache.get(size);
 
@@ -64,7 +64,7 @@ function assertBoard(board, size) {
   }
 }
 
-export function findConflicts(board, size = 10) {
+export function findConflicts(board, size = 5) {
   const target = getMarkCounts(size);
   assertBoard(board, size);
   const normalized = board.map((cell) => cell === '.' ? EMPTY : cell);
@@ -113,7 +113,7 @@ export function findConflicts(board, size = 10) {
   return conflicts;
 }
 
-export function isSolved(board, size = 10) {
+export function isSolved(board, size = 5) {
   return board.every((cell) => MARKS.includes(cell)) && findConflicts(board, size).size === 0;
 }
 
@@ -135,7 +135,7 @@ function bitCount(value) {
   return count;
 }
 
-export function solvePuzzle(puzzle, size = 10, limit = 2, random = null) {
+export function solvePuzzle(puzzle, size = 5, limit = 2, random = null) {
   getMarkCounts(size);
   assertBoard(puzzle, size);
   if (!Number.isInteger(limit) || limit < 1) throw new Error('Solution limit must be positive.');

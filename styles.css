@@ -210,7 +210,7 @@ p {
   display: grid;
   overflow: hidden;
   aspect-ratio: 1;
-  grid-template-columns: repeat(10, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 2px;
   border: 2px solid #aeb8b1;
   border-radius: 10px;
@@ -272,7 +272,7 @@ p {
   height: 100%;
   place-items: center;
   pointer-events: none;
-  font-size: clamp(10px, 3.2vmin, 24px);
+  font-size: clamp(18px, 6vmin, 40px);
   font-weight: 800;
   line-height: 1;
 }

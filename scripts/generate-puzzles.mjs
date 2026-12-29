@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import { K, H, ZERO, ONE, boardToRows, isSolved, solvePuzzle } from '../src/engine.js';
 
-const SIZE = 10;
+const SIZE = 5;
 
 function createRandom(seed) {
   return function random() {
@@ -27,7 +27,7 @@ function rotate(line, offset) {
 }
 
 function createBaseLine(random) {
-  const marks = [K, K, H, H, ZERO, ZERO, ONE, ONE, ONE, ONE];
+  const marks = [K, H, ZERO, ONE, ONE];
   while (true) {
     const line = shuffled(marks, random);
     const hasTriple = line.some((mark, index) =>
@@ -80,9 +80,9 @@ function createPuzzle(solution, targetGivens, random) {
 
 const random = createRandom(20250308);
 const levels = [
-  { difficulty: 'Lätt', target: 40, count: 3 },
-  { difficulty: 'Medium', target: 34, count: 3 },
-  { difficulty: 'Svår', target: 28, count: 3 }
+  { difficulty: 'Lätt', target: 10, count: 3 },
+  { difficulty: 'Medium', target: 8, count: 3 },
+  { difficulty: 'Svår', target: 6, count: 3 }
 ];
 const puzzles = [];
 

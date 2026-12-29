@@ -49,7 +49,7 @@ a:focus-visible {
 .app-shell {
   width: min(100%, 620px);
   margin: 0 auto;
-  padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
 
 .topbar,
@@ -70,7 +70,7 @@ a:focus-visible {
 }
 
 .topbar {
-  margin-bottom: 26px;
+  margin-bottom: 10px;
 }
 
 .brand {
@@ -124,11 +124,11 @@ a:focus-visible {
 
 .game-heading {
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 10px;
 }
 
 .game-heading .eyebrow {
-  margin: 0 0 7px;
+  margin: 0 0 4px;
   color: var(--x);
 }
 
@@ -141,7 +141,7 @@ p {
 h1 {
   margin-bottom: 0;
   color: var(--ink);
-  font-size: clamp(29px, 8vw, 40px);
+  font-size: clamp(26px, 7vw, 36px);
   font-weight: 800;
   letter-spacing: -1.5px;
   line-height: 1.05;
@@ -159,10 +159,10 @@ h1 {
 }
 
 .status-card {
-  min-height: 74px;
+  min-height: 58px;
   gap: 12px;
-  margin-bottom: 14px;
-  padding: 13px 14px;
+  margin-bottom: 10px;
+  padding: 9px 12px;
   border: 1px solid #d4e0d7;
   border-radius: 16px;
   background: var(--success-bg);
@@ -181,8 +181,8 @@ h1 {
 
 .status-symbol {
   display: grid;
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   flex: 0 0 auto;
   place-items: center;
   border-radius: 12px;
@@ -221,7 +221,9 @@ h1 {
 }
 
 .board-shell {
-  padding: 7px;
+  width: clamp(10rem, calc(100dvh - 26rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)), 100%);
+  margin-inline: auto;
+  padding: 5px;
   border-radius: 18px;
   background: var(--ink);
   box-shadow: 0 12px 30px rgba(23, 63, 53, 0.13);
@@ -351,12 +353,12 @@ h1 {
 }
 
 .progress-section {
-  margin: 18px 2px 15px;
+  margin: 10px 2px;
 }
 
 .progress-copy {
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   color: var(--muted);
   font-size: 12px;
 }
@@ -390,12 +392,12 @@ h1 {
 .control-button {
   display: flex;
   min-width: 0;
-  min-height: 60px;
-  padding: 8px 3px;
+  min-height: 48px;
+  padding: 4px 3px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 3px;
   border: 1px solid var(--line);
   border-radius: 14px;
   color: var(--ink);
@@ -408,8 +410,8 @@ h1 {
 
 .control-button svg,
 .new-puzzle-button svg {
-  width: 21px;
-  height: 21px;
+  width: 18px;
+  height: 18px;
 }
 
 .control-button.check-button {
@@ -434,7 +436,8 @@ h1 {
 .new-puzzle-button {
   display: flex;
   width: 100%;
-  margin-top: 11px;
+  min-height: 44px;
+  margin-top: 8px;
   padding: 0 18px;
   align-items: center;
   justify-content: space-between;
@@ -445,7 +448,7 @@ h1 {
 }
 
 .gesture-hint {
-  margin: 13px 0 0;
+  margin: 8px 0 0;
   color: var(--muted);
   font-size: 12px;
   text-align: center;
@@ -465,7 +468,7 @@ h1 {
 }
 
 footer {
-  margin-top: 25px;
+  margin-top: 12px;
   color: #879089;
   font-size: 10px;
   line-height: 1.5;
@@ -660,7 +663,7 @@ footer {
   }
 
   .control-button {
-    min-height: 64px;
+    min-height: 52px;
     font-size: 12px;
   }
 

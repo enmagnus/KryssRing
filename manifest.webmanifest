@@ -4,8 +4,8 @@
   "description": "Ett mobilanpassat pussel med K, H, 0 och 1.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f4f2ec",
-  "theme_color": "#173f35",
+  "background_color": "#050b0a",
+  "theme_color": "#050b0a",
   "icons": [
     {
       "src": "./icon.svg",

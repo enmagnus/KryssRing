@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#173f35">
+  <meta name="theme-color" content="#050b0a">
   <meta name="description" content="Kryss & Ring är ett mobilanpassat pussel. Fyll brädet, balansera raderna och hitta den enda lösningen.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -29,7 +29,7 @@
       <section class="status-card" id="status-card" aria-live="polite" aria-atomic="true">
         <span class="status-symbol" id="status-symbol" aria-hidden="true">i</span>
         <div class="status-copy">
-          <strong id="status-title">Fyll brädet</strong>
+          <strong id="status-title">Initierar sektor</strong>
           <span id="status-message">Tryck på en ledig ruta för att börja.</span>
         </div>
       </section>
@@ -65,7 +65,7 @@
       </section>
 
       <button class="new-puzzle-button" id="new-puzzle-button" type="button">
-        <span>Nytt pussel</span>
+        <span>Ny simulering</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </main>
@@ -91,12 +91,12 @@
 
   <dialog class="dialog win-dialog" id="win-dialog" aria-labelledby="win-title">
     <div class="win-emblem" aria-hidden="true"><span class="mark-k">K</span><span class="mark-h">H</span><span class="mark-zero">0</span><span class="mark-one">1</span></div>
-    <p class="eyebrow">PUSSEL LÖST</p>
-    <h2 id="win-title">Snyggt jobbat!</h2>
+    <p class="eyebrow">SEKTOR SÄKRAD</p>
+    <h2 id="win-title">Sektorn är säkrad.</h2>
     <p id="win-message">Alla rader och kolumner följer reglerna.</p>
     <div class="win-actions">
       <form method="dialog"><button class="dialog-secondary">Titta på brädet</button></form>
-      <button class="dialog-primary" id="win-new-button" type="button">Nytt pussel</button>
+      <button class="dialog-primary" id="win-new-button" type="button">Ny simulering</button>
     </div>
   </dialog>
 </body>

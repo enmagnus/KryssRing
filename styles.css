@@ -679,7 +679,7 @@ footer {
   }
 
   .topbar {
-    margin-bottom: 20px;
+    margin-bottom: 8px;
   }
 
   .unique-badge {
@@ -696,7 +696,107 @@ footer {
   }
 
   .status-card {
-    padding: 11px;
+    padding: 8px 11px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .app-shell {
+    display: flex;
+    width: min(100%, 900px);
+    height: 100dvh;
+    min-height: 0;
+    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    flex-direction: column;
+  }
+
+  .topbar {
+    margin-bottom: 6px;
+    flex: 0 0 auto;
+  }
+
+  main {
+    display: grid;
+    min-height: 0;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    column-gap: 16px;
+  }
+
+  .game-heading {
+    grid-column: 2;
+    grid-row: 1;
+    margin-bottom: 4px;
+  }
+
+  .game-heading .eyebrow {
+    margin-bottom: 2px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .unique-badge {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+
+  .status-card {
+    min-height: 50px;
+    grid-column: 2;
+    grid-row: 2;
+    margin-bottom: 6px;
+    padding: 6px 10px;
+  }
+
+  .status-symbol {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+
+  .board-shell {
+    width: min(100%, calc(100dvh - 66px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: center;
+    justify-self: center;
+    margin: 0;
+    padding: 4px;
+  }
+
+  .progress-section {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: center;
+    margin: 6px 2px;
+  }
+
+  .progress-copy {
+    margin-bottom: 4px;
+  }
+
+  .controls {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  .control-button {
+    min-height: 44px;
+  }
+
+  .new-puzzle-button {
+    min-height: 44px;
+    grid-column: 2;
+    grid-row: 5;
+    margin-top: 6px;
+  }
+
+  .gesture-hint,
+  footer {
+    display: none;
   }
 }
 

@@ -1,9 +1,9 @@
 import { EMPTY, K, H, ZERO, ONE, MARKS, findConflicts, isSolved, rowsToBoard } from './engine.js';
 import { PUZZLES } from './puzzles.js';
 
-const SIZE = 10;
-const STORAGE_KEY = 'kryss-ring-save-v2';
-const SAVE_VERSION = 2;
+const SIZE = 5;
+const STORAGE_KEY = 'kryss-ring-save-v3';
+const SAVE_VERSION = 3;
 const MARK_CYCLE = [K, H, ZERO, ONE, EMPTY];
 const MARK_NAMES = { [K]: 'K', [H]: 'H', [ZERO]: 'noll', [ONE]: 'ett' };
 const MARK_TONES = { [K]: 'k', [H]: 'h', [ZERO]: 'zero', [ONE]: 'one' };

@@ -161,7 +161,7 @@ function renderStatus() {
   let content = notice;
   if (!content && won) {
     content = {
-      title: 'Pussel löst!',
+      title: 'Sektor säkrad',
       message: 'Alla rader och kolumner följer reglerna.',
       symbol: '✓',
       tone: ''
@@ -170,7 +170,7 @@ function renderStatus() {
   if (!content) {
     const remaining = board.filter((cell, index) => !fixed[index] && cell === EMPTY).length;
     content = {
-      title: remaining ? `${remaining} rutor kvar` : 'Kontrollera brädet',
+      title: remaining ? `${remaining} kontakter kvar` : 'Skanna sektorn',
       message: 'Tryck på en ruta för att växla mellan K, H, 0, 1 och tom.',
       symbol: 'i',
       tone: ''

@@ -194,7 +194,7 @@ p {
 }
 
 .board-shell {
-  width: 100%;
+  width: calc(100% - 16px);
   max-width: calc(100vh - 48px - max(4px, env(safe-area-inset-top, 0px)) - max(4px, env(safe-area-inset-bottom, 0px)));
   max-width: calc(100dvh - 48px - max(4px, env(safe-area-inset-top, 0px)) - max(4px, env(safe-area-inset-bottom, 0px)));
   flex: 0 0 auto;

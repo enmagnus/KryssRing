@@ -47,7 +47,7 @@ a:focus-visible {
 }
 
 .app-shell {
-  width: min(100%, 620px);
+  width: min(100%, 1200px);
   margin: 0 auto;
   padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
@@ -249,7 +249,7 @@ h1 {
 }
 
 .board-shell {
-  width: clamp(10rem, calc(100dvh - 26rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)), 100%);
+  width: 100%;
   margin-inline: auto;
   padding: 5px;
   border-radius: 18px;
@@ -728,10 +728,9 @@ footer {
   }
 }
 
-@media (max-height: 500px) and (orientation: landscape) {
+@media (orientation: landscape) {
   .app-shell {
     display: flex;
-    width: min(100%, 900px);
     height: 100dvh;
     min-height: 0;
     padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
@@ -747,7 +746,7 @@ footer {
     display: grid;
     min-height: 0;
     flex: 1;
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 30vw, 288px);
     grid-template-rows: auto auto minmax(0, 1fr) auto auto;
     column-gap: 16px;
   }
@@ -825,6 +824,16 @@ footer {
   .gesture-hint,
   footer {
     display: none;
+  }
+}
+
+@media (max-width: 700px) and (orientation: landscape) {
+  .game-heading .unique-badge {
+    display: none;
+  }
+
+  h1 {
+    font-size: 20px;
   }
 }
 

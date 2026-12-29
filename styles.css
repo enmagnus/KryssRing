@@ -117,28 +117,6 @@ main {
   cursor: pointer;
 }
 
-.icon-button[hidden] {
-  display: none;
-}
-
-.icon-button svg {
-  grid-area: 1 / 1;
-  width: 20px;
-  height: 20px;
-}
-
-#fullscreen-exit-icon {
-  display: none;
-}
-
-#fullscreen-button[aria-pressed="true"] #fullscreen-enter-icon {
-  display: none;
-}
-
-#fullscreen-button[aria-pressed="true"] #fullscreen-exit-icon {
-  display: block;
-}
-
 h2,
 p {
   margin-top: 0;
@@ -256,16 +234,6 @@ p {
 
 .cell:not(.fixed):active {
   background: #dfece3;
-}
-
-.cell.selected::after {
-  position: absolute;
-  z-index: 3;
-  inset: 2px;
-  border: 2px solid var(--ink);
-  border-radius: 4px;
-  content: "";
-  pointer-events: none;
 }
 
 .cell.conflict {
@@ -648,28 +616,6 @@ p {
   .status-card {
     padding: 8px 11px;
   }
-}
-
-html.fullscreen-fallback,
-html.fullscreen-fallback body {
-  overflow: hidden;
-  overscroll-behavior: none;
-}
-
-html.fullscreen-fallback .app-shell {
-  position: fixed;
-  z-index: 1000;
-  inset: 0;
-  width: 100%;
-  max-width: none;
-  height: 100vh;
-  height: 100dvh;
-  background: var(--background);
-}
-
-html.fullscreen-fallback main {
-  overflow: auto;
-  overscroll-behavior: contain;
 }
 
 @media (prefers-reduced-motion: reduce) {

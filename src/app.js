@@ -17,7 +17,6 @@ const elements = {
   hint: document.querySelector('#hint-button'),
   check: document.querySelector('#check-button'),
   newPuzzle: document.querySelector('#new-puzzle-button'),
-  fullscreen: document.querySelector('#fullscreen-button'),
   help: document.querySelector('#help-button'),
   helpDialog: document.querySelector('#help-dialog'),
   winDialog: document.querySelector('#win-dialog'),
@@ -40,7 +39,6 @@ let hintsUsed = 0;
 let won = false;
 let notice = null;
 let winTimer = null;
-let fullscreenFallback = false;
 
 function markName(mark) {
   return mark === X ? 'kryss' : 'ring';
@@ -91,55 +89,6 @@ function closeDialog(dialog) {
   }
 }
 
-function supportsNativeFullscreen() {
-  return document.fullscreenEnabled
-    && typeof document.documentElement.requestFullscreen === 'function'
-    && typeof document.exitFullscreen === 'function';
-}
-
-function renderFullscreen() {
-  const supported = supportsNativeFullscreen();
-  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  const active = Boolean(document.fullscreenElement) || fullscreenFallback;
-  let label = supported ? 'Visa i fullskärm' : 'Maximera spelbrädet';
-  if (active) {
-    label = fullscreenFallback ? 'Avsluta maximerat läge' : 'Avsluta fullskärm';
-  }
-  elements.fullscreen.hidden = standalone;
-  elements.fullscreen.setAttribute('aria-label', label);
-  elements.fullscreen.setAttribute('aria-pressed', String(active));
-  elements.fullscreen.title = label;
-  document.documentElement.classList.toggle('fullscreen-fallback', fullscreenFallback);
-}
-
-async function toggleFullscreen() {
-  if (fullscreenFallback) {
-    fullscreenFallback = false;
-    renderFullscreen();
-    return;
-  }
-  if (!supportsNativeFullscreen()) {
-    fullscreenFallback = true;
-    renderFullscreen();
-    return;
-  }
-  try {
-    if (document.fullscreenElement) {
-      await document.exitFullscreen();
-    } else {
-      await document.documentElement.requestFullscreen();
-    }
-    renderFullscreen();
-  } catch {
-    if (!document.fullscreenElement) {
-      fullscreenFallback = true;
-      renderFullscreen();
-    } else {
-      setNotice('Fullskärm är inte tillgänglig', 'Webbläsaren tillåter inte fullskärm just nu.', { tone: 'notice' });
-    }
-  }
-}
-
 function buildBoard() {
   elements.board.replaceChildren();
   cells = board.map((_, index) => {
@@ -157,7 +106,6 @@ function renderBoard() {
     const mark = board[index];
     const classes = ['cell'];
     if (fixed[index]) classes.push('fixed');
-    if (index === selectedIndex) classes.push('selected');
     if (conflicts.has(index)) classes.push('conflict');
     if (won) classes.push('solved');
     button.className = classes.join(' ');
@@ -468,19 +416,10 @@ elements.hint.addEventListener('click', giveHint);
 elements.check.addEventListener('click', checkBoard);
 elements.newPuzzle.addEventListener('click', newPuzzle);
 elements.winNew.addEventListener('click', newPuzzle);
-elements.fullscreen.addEventListener('click', toggleFullscreen);
-document.addEventListener('fullscreenchange', renderFullscreen);
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && fullscreenFallback && !elements.helpDialog.open && !elements.winDialog.open) {
-    fullscreenFallback = false;
-    renderFullscreen();
-  }
-});
 elements.help.addEventListener('click', () => openDialog(elements.helpDialog));
 elements.helpDialog.addEventListener('click', (event) => {
   if (event.target === elements.helpDialog) closeDialog(elements.helpDialog);
 });
 window.addEventListener('pagehide', saveGame);
 
-renderFullscreen();
 if (!restoreGame()) loadPuzzle(0);

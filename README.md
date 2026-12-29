@@ -1,6 +1,6 @@
 # Kryss & Ring
 
-Ett mobilanpassat Binairo/Takuzu-spel byggt med HTML, CSS och JavaScript utan externa beroenden.
+Ett mobilanpassat Takuzu-spel byggt med HTML, CSS och JavaScript utan externa beroenden.
 
 ## Spela lokalt
 

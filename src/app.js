@@ -5,7 +5,6 @@ const SIZE = 10;
 const STORAGE_KEY = 'kryss-ring-save-v1';
 const elements = {
   board: document.querySelector('#board'),
-  puzzleMeta: document.querySelector('#puzzle-meta'),
   statusCard: document.querySelector('#status-card'),
   statusSymbol: document.querySelector('#status-symbol'),
   statusTitle: document.querySelector('#status-title'),
@@ -228,7 +227,6 @@ function renderStatus() {
 }
 
 function renderAll() {
-  elements.puzzleMeta.textContent = `${puzzle.id} · ${puzzle.difficulty.toUpperCase()} · ${puzzle.givens} GIVNA`;
   renderBoard();
   renderProgress();
   renderControls();

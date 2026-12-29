@@ -16,18 +16,6 @@
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand" aria-label="Kryss och Ring">
-        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <rect width="48" height="48" rx="13" fill="currentColor"/>
-          <path d="M11 11l10 10m0-10L11 21M27 27l10 10m0-10L27 37" fill="none" stroke="#f7f4ec" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="32" cy="16" r="6" fill="none" stroke="#ef8c68" stroke-width="3"/>
-          <circle cx="16" cy="32" r="6" fill="none" stroke="#ef8c68" stroke-width="3"/>
-        </svg>
-        <div>
-          <span class="brand-name">kryss <span>&</span> ring</span>
-          <span class="brand-tag">10 × 10</span>
-        </div>
-      </div>
       <div class="topbar-actions">
         <button class="icon-button" id="fullscreen-button" type="button" aria-label="Visa i fullskärm" aria-pressed="false" title="Visa i fullskärm" hidden>
           <svg id="fullscreen-enter-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -42,12 +30,8 @@
     </header>
 
     <main>
-      <section class="game-heading" aria-labelledby="game-title">
-        <div>
-          <p class="eyebrow" id="puzzle-meta">PUSSEL</p>
-          <h1 id="game-title">Hitta balansen.</h1>
-        </div>
-        <span class="unique-badge">1 lösning</span>
+      <section class="board-shell" aria-label="Spelbräde">
+        <div class="board" id="board" role="group" aria-label="Spelbräde med 10 rader och 10 kolumner"></div>
       </section>
 
       <section class="status-card" id="status-card" aria-live="polite" aria-atomic="true">
@@ -56,10 +40,6 @@
           <strong id="status-title">Fyll brädet</strong>
           <span id="status-message">Tryck på en ledig ruta för att börja.</span>
         </div>
-      </section>
-
-      <section class="board-shell" aria-label="Spelbräde">
-        <div class="board" id="board" role="group" aria-label="Spelbräde med 10 rader och 10 kolumner"></div>
       </section>
       <noscript><p class="noscript">Aktivera JavaScript för att spela.</p></noscript>
 
@@ -96,10 +76,7 @@
         <span>Nytt pussel</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <p class="gesture-hint">Tryck för att växla: <strong class="x-text">X</strong> <span>→</span> <strong class="o-text">O</strong> <span>→</span> tom</p>
     </main>
-
-    <footer>Fem av varje · Max två i följd · Unika rader och kolumner</footer>
   </div>
 
   <dialog class="dialog" id="help-dialog" aria-labelledby="help-title">

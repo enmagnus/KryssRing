@@ -47,14 +47,17 @@ a:focus-visible {
 }
 
 .app-shell {
+  display: grid;
   width: min(100%, 1200px);
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
-  padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  padding: max(4px, env(safe-area-inset-top, 0px)) env(safe-area-inset-right, 0px) max(4px, env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
+  grid-template-rows: auto minmax(0, 1fr);
+  row-gap: 4px;
 }
 
 .topbar,
-.brand,
-.game-heading,
 .status-card,
 .progress-copy,
 .dialog-heading,
@@ -64,13 +67,14 @@ a:focus-visible {
 }
 
 .topbar,
-.game-heading,
 .dialog-heading {
   justify-content: space-between;
 }
 
 .topbar {
-  margin-bottom: 10px;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0 8px;
 }
 
 .topbar-actions {
@@ -79,30 +83,15 @@ a:focus-visible {
   gap: 8px;
 }
 
-.brand {
-  gap: 11px;
-  color: var(--ink);
+main {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 0;
+  margin: 0 auto;
+  flex-direction: column;
 }
 
-.brand-mark {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 auto;
-}
-
-.brand-name {
-  display: block;
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -0.8px;
-  line-height: 1.1;
-}
-
-.brand-name span {
-  color: var(--o);
-}
-
-.brand-tag,
 .eyebrow {
   display: block;
   margin: 5px 0 0;
@@ -150,46 +139,14 @@ a:focus-visible {
   display: block;
 }
 
-.game-heading {
-  gap: 12px;
-  margin-bottom: 10px;
-}
-
-.game-heading .eyebrow {
-  margin: 0 0 4px;
-  color: var(--x);
-}
-
-h1,
 h2,
 p {
   margin-top: 0;
 }
 
-h1 {
-  margin-bottom: 0;
-  color: var(--ink);
-  font-size: clamp(26px, 7vw, 36px);
-  font-weight: 800;
-  letter-spacing: -1.5px;
-  line-height: 1.05;
-}
-
-.unique-badge {
-  flex: 0 0 auto;
-  padding: 7px 10px;
-  border: 1px solid #c7d8ce;
-  border-radius: 999px;
-  color: var(--x);
-  background: #edf3ed;
-  font-size: 11px;
-  font-weight: 750;
-}
-
 .status-card {
   min-height: 58px;
   gap: 12px;
-  margin-bottom: 10px;
   padding: 9px 12px;
   border: 1px solid #d4e0d7;
   border-radius: 16px;
@@ -250,6 +207,10 @@ h1 {
 
 .board-shell {
   width: 100%;
+  max-width: calc(100vh - 48px - max(4px, env(safe-area-inset-top, 0px)) - max(4px, env(safe-area-inset-bottom, 0px)));
+  max-width: calc(100dvh - 48px - max(4px, env(safe-area-inset-top, 0px)) - max(4px, env(safe-area-inset-bottom, 0px)));
+  flex: 0 0 auto;
+  align-self: center;
   margin-inline: auto;
   padding: 5px;
   border-radius: 18px;
@@ -380,10 +341,6 @@ h1 {
   animation: solve-pop 420ms ease both;
 }
 
-.progress-section {
-  margin: 10px 2px;
-}
-
 .progress-copy {
   justify-content: space-between;
   margin-bottom: 6px;
@@ -463,9 +420,7 @@ h1 {
 
 .new-puzzle-button {
   display: flex;
-  width: 100%;
   min-height: 44px;
-  margin-top: 8px;
   padding: 0 18px;
   align-items: center;
   justify-content: space-between;
@@ -475,32 +430,18 @@ h1 {
   box-shadow: 0 7px 18px rgba(23, 63, 53, 0.15);
 }
 
-.gesture-hint {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-  text-align: center;
+.status-card,
+.progress-section,
+.controls,
+.new-puzzle-button {
+  width: auto;
+  flex: 0 0 auto;
+  align-self: stretch;
+  margin: 8px 8px 0;
 }
 
-.gesture-hint span {
-  padding: 0 4px;
-  color: #9aa39d;
-}
-
-.x-text {
-  color: var(--x);
-}
-
-.o-text {
-  color: var(--o);
-}
-
-footer {
-  margin-top: 12px;
-  color: #879089;
-  font-size: 10px;
-  line-height: 1.5;
-  text-align: center;
+.new-puzzle-button {
+  margin-bottom: 12px;
 }
 
 .noscript {
@@ -677,11 +618,6 @@ footer {
 }
 
 @media (min-width: 520px) {
-  .app-shell {
-    padding-right: 24px;
-    padding-left: 24px;
-  }
-
   .board {
     gap: 3px;
   }
@@ -701,20 +637,6 @@ footer {
 }
 
 @media (max-width: 360px) {
-  .app-shell {
-    padding-right: 11px;
-    padding-left: 11px;
-  }
-
-  .topbar {
-    margin-bottom: 8px;
-  }
-
-  .unique-badge {
-    padding: 6px 8px;
-    font-size: 10px;
-  }
-
   .controls {
     gap: 6px;
   }
@@ -728,121 +650,9 @@ footer {
   }
 }
 
-@media (orientation: landscape) {
-  .app-shell {
-    display: flex;
-    height: 100dvh;
-    min-height: 0;
-    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-    flex-direction: column;
-  }
-
-  .topbar {
-    margin-bottom: 6px;
-    flex: 0 0 auto;
-  }
-
-  main {
-    display: grid;
-    min-height: 0;
-    flex: 1;
-    grid-template-columns: minmax(0, 1fr) clamp(220px, 30vw, 288px);
-    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
-    column-gap: 16px;
-  }
-
-  .game-heading {
-    grid-column: 2;
-    grid-row: 1;
-    margin-bottom: 4px;
-  }
-
-  .game-heading .eyebrow {
-    margin-bottom: 2px;
-  }
-
-  h1 {
-    font-size: 24px;
-  }
-
-  .unique-badge {
-    padding: 4px 8px;
-    font-size: 10px;
-  }
-
-  .status-card {
-    min-height: 50px;
-    grid-column: 2;
-    grid-row: 2;
-    margin-bottom: 6px;
-    padding: 6px 10px;
-  }
-
-  .status-symbol {
-    width: 32px;
-    height: 32px;
-    font-size: 18px;
-  }
-
-  .board-shell {
-    width: min(100%, calc(100dvh - 66px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
-    grid-column: 1;
-    grid-row: 1 / -1;
-    align-self: center;
-    justify-self: center;
-    margin: 0;
-    padding: 4px;
-  }
-
-  .progress-section {
-    grid-column: 2;
-    grid-row: 3;
-    align-self: center;
-    margin: 6px 2px;
-  }
-
-  .progress-copy {
-    margin-bottom: 4px;
-  }
-
-  .controls {
-    grid-column: 2;
-    grid-row: 4;
-  }
-
-  .control-button {
-    min-height: 44px;
-  }
-
-  .new-puzzle-button {
-    min-height: 44px;
-    grid-column: 2;
-    grid-row: 5;
-    margin-top: 6px;
-  }
-
-  .gesture-hint,
-  footer {
-    display: none;
-  }
-}
-
-@media (max-width: 700px) and (orientation: landscape) {
-  .game-heading .unique-badge {
-    display: none;
-  }
-
-  h1 {
-    font-size: 20px;
-  }
-}
-
 html.fullscreen-fallback,
 html.fullscreen-fallback body {
   overflow: hidden;
-}
-
-html.fullscreen-fallback body {
   overscroll-behavior: none;
 }
 
@@ -850,68 +660,16 @@ html.fullscreen-fallback .app-shell {
   position: fixed;
   z-index: 1000;
   inset: 0;
-  display: grid;
   width: 100%;
   max-width: none;
   height: 100vh;
   height: 100dvh;
-  min-height: 0;
-  margin: 0;
-  padding: max(4px, env(safe-area-inset-top, 0px)) env(safe-area-inset-right, 0px) max(4px, env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
-  grid-template-rows: auto minmax(0, 1fr);
-  row-gap: 4px;
   background: var(--background);
 }
 
-html.fullscreen-fallback .topbar {
-  justify-content: flex-end;
-  margin: 0;
-  padding: 0 8px;
-}
-
-html.fullscreen-fallback .brand,
-html.fullscreen-fallback #help-button,
-html.fullscreen-fallback .game-heading,
-html.fullscreen-fallback .gesture-hint,
-html.fullscreen-fallback footer {
-  display: none;
-}
-
 html.fullscreen-fallback main {
-  display: flex;
-  width: 100%;
-  max-width: 1200px;
-  min-height: 0;
-  margin: 0 auto;
   overflow: auto;
-  flex-direction: column;
   overscroll-behavior: contain;
-}
-
-html.fullscreen-fallback .board-shell {
-  width: 100%;
-  max-width: calc(100vh - 48px - max(4px, env(safe-area-inset-top, 0px)) - max(4px, env(safe-area-inset-bottom, 0px)));
-  max-width: calc(100dvh - 48px - max(4px, env(safe-area-inset-top, 0px)) - max(4px, env(safe-area-inset-bottom, 0px)));
-  order: -1;
-  flex: 0 0 auto;
-  align-self: center;
-  margin: 0 auto;
-  padding: 5px;
-  border-radius: 18px;
-}
-
-html.fullscreen-fallback .status-card,
-html.fullscreen-fallback .progress-section,
-html.fullscreen-fallback .controls,
-html.fullscreen-fallback .new-puzzle-button {
-  flex: 0 0 auto;
-  align-self: stretch;
-  margin: 8px 8px 0;
-}
-
-html.fullscreen-fallback .new-puzzle-button {
-  width: auto;
-  margin-bottom: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {

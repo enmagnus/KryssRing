@@ -73,6 +73,12 @@ a:focus-visible {
   margin-bottom: 10px;
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .brand {
   gap: 11px;
   color: var(--ink);
@@ -120,6 +126,15 @@ a:focus-visible {
   font-size: 19px;
   font-weight: 750;
   cursor: pointer;
+}
+
+.icon-button[hidden] {
+  display: none;
+}
+
+.icon-button svg {
+  width: 20px;
+  height: 20px;
 }
 
 .game-heading {

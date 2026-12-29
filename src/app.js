@@ -18,6 +18,9 @@ const elements = {
   hint: document.querySelector('#hint-button'),
   check: document.querySelector('#check-button'),
   newPuzzle: document.querySelector('#new-puzzle-button'),
+  fullscreen: document.querySelector('#fullscreen-button'),
+  fullscreenEnterIcon: document.querySelector('#fullscreen-enter-icon'),
+  fullscreenExitIcon: document.querySelector('#fullscreen-exit-icon'),
   help: document.querySelector('#help-button'),
   helpDialog: document.querySelector('#help-dialog'),
   winDialog: document.querySelector('#win-dialog'),
@@ -87,6 +90,34 @@ function closeDialog(dialog) {
     dialog.close();
   } else {
     dialog.removeAttribute('open');
+  }
+}
+
+function renderFullscreen() {
+  const supported = document.fullscreenEnabled
+    && typeof document.documentElement.requestFullscreen === 'function'
+    && typeof document.exitFullscreen === 'function';
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const active = Boolean(document.fullscreenElement);
+  const label = active ? 'Avsluta fullskärm' : 'Visa i fullskärm';
+  elements.fullscreen.hidden = !supported || standalone;
+  elements.fullscreen.setAttribute('aria-label', label);
+  elements.fullscreen.setAttribute('aria-pressed', String(active));
+  elements.fullscreen.title = label;
+  elements.fullscreenEnterIcon.hidden = active;
+  elements.fullscreenExitIcon.hidden = !active;
+}
+
+async function toggleFullscreen() {
+  try {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else {
+      await document.documentElement.requestFullscreen();
+    }
+    renderFullscreen();
+  } catch {
+    setNotice('Fullskärm är inte tillgänglig', 'Webbläsaren tillåter inte fullskärm just nu.', { tone: 'notice' });
   }
 }
 
@@ -419,10 +450,13 @@ elements.hint.addEventListener('click', giveHint);
 elements.check.addEventListener('click', checkBoard);
 elements.newPuzzle.addEventListener('click', newPuzzle);
 elements.winNew.addEventListener('click', newPuzzle);
+elements.fullscreen.addEventListener('click', toggleFullscreen);
+document.addEventListener('fullscreenchange', renderFullscreen);
 elements.help.addEventListener('click', () => openDialog(elements.helpDialog));
 elements.helpDialog.addEventListener('click', (event) => {
   if (event.target === elements.helpDialog) closeDialog(elements.helpDialog);
 });
 window.addEventListener('pagehide', saveGame);
 
+renderFullscreen();
 if (!restoreGame()) loadPuzzle(0);

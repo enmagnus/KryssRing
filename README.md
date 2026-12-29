@@ -14,12 +14,12 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 ## Regler
 
-- Varje rad och kolumn har lika många kryss som ringar.
+- Varje rad och kolumn har exakt 2 K, 2 H, 2 0 och 4 1.
 - Max två likadana markeringar i följd vågrätt eller lodrätt. Diagonaler räknas inte.
 - Alla rader är unika och alla kolumner är unika. En rad får vara lik en kolumn.
 - Grå rutor är givna och låsta.
 
-Tryck på en ruta för att växla mellan X, O och tom. Spelaren kan ångra, radera, få en ledtråd och kontrollera reglerna. Spelet sparas lokalt i webbläsaren.
+Tryck på en ruta för att växla mellan K, H, 0, 1 och tom. Spelaren kan ångra, radera, få en ledtråd och kontrollera reglerna. Spelet sparas lokalt i webbläsaren.
 
 ## Kontrollera
 

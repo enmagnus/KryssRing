@@ -1,7 +1,7 @@
 {
   "name": "Kryss & Ring",
   "short_name": "Kryss & Ring",
-  "description": "Ett mobilanpassat pussel med kryss och ringar.",
+  "description": "Ett mobilanpassat pussel med K, H, 0 och 1.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f4f2ec",

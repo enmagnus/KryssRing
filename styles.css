@@ -133,8 +133,21 @@ a:focus-visible {
 }
 
 .icon-button svg {
+  grid-area: 1 / 1;
   width: 20px;
   height: 20px;
+}
+
+#fullscreen-exit-icon {
+  display: none;
+}
+
+#fullscreen-button[aria-pressed="true"] #fullscreen-enter-icon {
+  display: none;
+}
+
+#fullscreen-button[aria-pressed="true"] #fullscreen-exit-icon {
+  display: block;
 }
 
 .game-heading {

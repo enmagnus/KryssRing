@@ -837,6 +837,83 @@ footer {
   }
 }
 
+html.fullscreen-fallback,
+html.fullscreen-fallback body {
+  overflow: hidden;
+}
+
+html.fullscreen-fallback body {
+  overscroll-behavior: none;
+}
+
+html.fullscreen-fallback .app-shell {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  padding: max(4px, env(safe-area-inset-top, 0px)) env(safe-area-inset-right, 0px) max(4px, env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
+  grid-template-rows: auto minmax(0, 1fr);
+  row-gap: 4px;
+  background: var(--background);
+}
+
+html.fullscreen-fallback .topbar {
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0 8px;
+}
+
+html.fullscreen-fallback .brand,
+html.fullscreen-fallback #help-button,
+html.fullscreen-fallback .game-heading,
+html.fullscreen-fallback .gesture-hint,
+html.fullscreen-fallback footer {
+  display: none;
+}
+
+html.fullscreen-fallback main {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 0;
+  margin: 0 auto;
+  overflow: auto;
+  flex-direction: column;
+  overscroll-behavior: contain;
+}
+
+html.fullscreen-fallback .board-shell {
+  width: 100%;
+  max-width: calc(100vh - 48px - max(4px, env(safe-area-inset-top, 0px)) - max(4px, env(safe-area-inset-bottom, 0px)));
+  max-width: calc(100dvh - 48px - max(4px, env(safe-area-inset-top, 0px)) - max(4px, env(safe-area-inset-bottom, 0px)));
+  order: -1;
+  flex: 0 0 auto;
+  align-self: center;
+  margin: 0 auto;
+  padding: 5px;
+  border-radius: 18px;
+}
+
+html.fullscreen-fallback .status-card,
+html.fullscreen-fallback .progress-section,
+html.fullscreen-fallback .controls,
+html.fullscreen-fallback .new-puzzle-button {
+  flex: 0 0 auto;
+  align-self: stretch;
+  margin: 8px 8px 0;
+}
+
+html.fullscreen-fallback .new-puzzle-button {
+  width: auto;
+  margin-bottom: 12px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

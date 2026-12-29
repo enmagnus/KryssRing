@@ -1,7 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PUZZLES } from '../src/puzzles.js';
-import { isSolved, rowsToBoard, solvePuzzle } from '../src/engine.js';
+import { K, H, ZERO, ONE, isSolved, rowsToBoard, solvePuzzle } from '../src/engine.js';
+
+function assertBalanced(line) {
+  assert.equal([...line].filter((cell) => cell === K).length, 2);
+  assert.equal([...line].filter((cell) => cell === H).length, 2);
+  assert.equal([...line].filter((cell) => cell === ZERO).length, 2);
+  assert.equal([...line].filter((cell) => cell === ONE).length, 4);
+}
 
 test('the puzzle library covers all difficulty levels', () => {
   assert.ok(PUZZLES.length >= 9);
@@ -20,6 +27,10 @@ for (const puzzle of PUZZLES) {
       if (cell) assert.equal(solution[index], cell);
     });
     assert.equal(isSolved(solution), true);
+    puzzle.solution.forEach(assertBalanced);
+    for (let column = 0; column < 10; column += 1) {
+      assertBalanced(puzzle.solution.map((row) => row[column]).join(''));
+    }
     const solutions = solvePuzzle(givens, 10, 2);
     assert.equal(solutions.length, 1);
     assert.deepEqual(solutions[0], solution);

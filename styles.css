@@ -9,6 +9,8 @@
   --given: #e3e6e1;
   --x: #147d6f;
   --o: #df7455;
+  --zero: #6c5ce7;
+  --one: #2f6fbd;
   --error: #b84538;
   --error-bg: #fee5de;
   --success-bg: #e4efe8;
@@ -155,12 +157,20 @@ p {
   font-weight: 700;
 }
 
-.status-symbol.x {
+.status-symbol.k {
   color: var(--x);
 }
 
-.status-symbol.o {
+.status-symbol.h {
   color: var(--o);
+}
+
+.status-symbol.zero {
+  color: var(--zero);
+}
+
+.status-symbol.one {
+  color: var(--one);
 }
 
 .status-card.error .status-symbol {
@@ -257,52 +267,34 @@ p {
 
 .mark {
   position: relative;
-  display: block;
-  width: 62%;
-  height: 62%;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
   pointer-events: none;
+  font-size: clamp(10px, 3.2vmin, 24px);
+  font-weight: 800;
+  line-height: 1;
 }
 
-.mark-x {
+.mark-k {
   color: var(--x);
 }
 
-.mark-x::before,
-.mark-x::after {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100%;
-  height: max(2px, 0.32vw);
-  border-radius: 999px;
-  background: currentColor;
-  content: "";
+.mark-h {
+  color: var(--o);
 }
 
-.mark-x::before {
-  transform: translate(-50%, -50%) rotate(45deg);
+.mark-zero {
+  color: var(--zero);
 }
 
-.mark-x::after {
-  transform: translate(-50%, -50%) rotate(-45deg);
+.mark-one {
+  color: var(--one);
 }
 
-.mark-o {
-  width: 55%;
-  height: 55%;
-  border: max(2px, 0.3vw) solid var(--o);
-  border-radius: 50%;
-}
-
-.cell.fixed .mark-x,
-.cell.fixed .mark-o {
+.cell.fixed .mark {
   color: #56635d;
-  border-color: #56635d;
-}
-
-.cell.fixed .mark-x::before,
-.cell.fixed .mark-x::after {
-  background: #56635d;
 }
 
 .cell.solved .mark {
@@ -565,10 +557,6 @@ p {
   font-size: 54px;
   font-weight: 700;
   line-height: 1;
-}
-
-.win-emblem span:last-child {
-  color: var(--o);
 }
 
 .win-actions {

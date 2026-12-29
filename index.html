@@ -80,17 +80,17 @@
       <form method="dialog"><button class="icon-button" aria-label="Stäng spelregler">×</button></form>
     </div>
     <ol class="rules-list">
-      <li><strong>Balansera varje linje.</strong><span>Varje rad och kolumn ska ha lika många kryss som ringar – fem av varje på 10 × 10.</span></li>
+      <li><strong>Balansera varje linje.</strong><span>Varje rad och kolumn ska ha 2 K, 2 H, 2 0 och 4 1.</span></li>
       <li><strong>Max två i följd.</strong><span>Aldrig tre likadana bredvid varandra vågrätt eller lodrätt. Diagonalt spelar ingen roll.</span></li>
       <li><strong>Gör linjerna unika.</strong><span>Inga två rader är likadana, och inga två kolumner. En rad får däremot vara lik en kolumn.</span></li>
     </ol>
-    <div class="given-note"><span class="given-example">X</span><p><strong>Grå rutor är givna.</strong><br>De är låsta och kan inte ändras. Varje pussel har exakt en lösning.</p></div>
-    <p class="keyboard-note">På tangentbord: piltangenter för att flytta, X eller O för att markera och Backspace för att radera.</p>
+    <div class="given-note"><span class="given-example">K</span><p><strong>Grå rutor är givna.</strong><br>De är låsta och kan inte ändras. Varje pussel har exakt en lösning.</p></div>
+    <p class="keyboard-note">På tangentbord: piltangenter för att flytta, K, H, 0 eller 1 för att markera och Backspace för att radera.</p>
     <form method="dialog"><button class="dialog-primary">Nu spelar vi</button></form>
   </dialog>
 
   <dialog class="dialog win-dialog" id="win-dialog" aria-labelledby="win-title">
-    <div class="win-emblem" aria-hidden="true"><span>×</span><span>○</span></div>
+    <div class="win-emblem" aria-hidden="true"><span class="mark-k">K</span><span class="mark-h">H</span><span class="mark-zero">0</span><span class="mark-one">1</span></div>
     <p class="eyebrow">PUSSEL LÖST</p>
     <h2 id="win-title">Snyggt jobbat!</h2>
     <p id="win-message">Alla rader och kolumner följer reglerna.</p>

@@ -1,8 +1,12 @@
-import { EMPTY, X, O, findConflicts, isSolved, rowsToBoard } from './engine.js';
+import { EMPTY, K, H, ZERO, ONE, MARKS, findConflicts, isSolved, rowsToBoard } from './engine.js';
 import { PUZZLES } from './puzzles.js';
 
 const SIZE = 10;
-const STORAGE_KEY = 'kryss-ring-save-v1';
+const STORAGE_KEY = 'kryss-ring-save-v2';
+const SAVE_VERSION = 2;
+const MARK_CYCLE = [K, H, ZERO, ONE, EMPTY];
+const MARK_NAMES = { [K]: 'K', [H]: 'H', [ZERO]: 'noll', [ONE]: 'ett' };
+const MARK_TONES = { [K]: 'k', [H]: 'h', [ZERO]: 'zero', [ONE]: 'one' };
 const elements = {
   board: document.querySelector('#board'),
   statusCard: document.querySelector('#status-card'),
@@ -41,7 +45,11 @@ let notice = null;
 let winTimer = null;
 
 function markName(mark) {
-  return mark === X ? 'kryss' : 'ring';
+  return MARK_NAMES[mark];
+}
+
+function markTone(mark) {
+  return MARK_TONES[mark];
 }
 
 function cellName(index) {
@@ -60,7 +68,7 @@ function snapshot() {
 function saveGame() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      version: 1,
+      version: SAVE_VERSION,
       puzzleId: puzzle.id,
       board,
       moves,
@@ -123,7 +131,8 @@ function renderBoard() {
     button.replaceChildren();
     if (mark) {
       const symbol = document.createElement('span');
-      symbol.className = `mark mark-${mark.toLowerCase()}`;
+      symbol.className = `mark mark-${markTone(mark)}`;
+      symbol.textContent = mark;
       symbol.setAttribute('aria-hidden', 'true');
       button.append(symbol);
     }
@@ -162,7 +171,7 @@ function renderStatus() {
     const remaining = board.filter((cell, index) => !fixed[index] && cell === EMPTY).length;
     content = {
       title: remaining ? `${remaining} rutor kvar` : 'Kontrollera brädet',
-      message: 'Tryck på en ruta för att växla mellan X, O och tom.',
+      message: 'Tryck på en ruta för att växla mellan K, H, 0, 1 och tom.',
       symbol: 'i',
       tone: ''
     };
@@ -230,8 +239,8 @@ function handleCell(index) {
     renderBoard();
     renderControls();
     setNotice('Given ruta', `${cellName(index)} är låst och kan inte ändras.`, {
-      symbol: board[index] === X ? '×' : '○',
-      symbolTone: board[index] === X ? 'x' : 'o',
+      symbol: board[index],
+      symbolTone: markTone(board[index]),
       tone: 'notice'
     });
     return;
@@ -240,7 +249,7 @@ function handleCell(index) {
     renderBoard();
     return;
   }
-  const nextMark = board[index] === EMPTY ? X : board[index] === X ? O : EMPTY;
+  const nextMark = MARK_CYCLE[(MARK_CYCLE.indexOf(board[index]) + 1) % MARK_CYCLE.length];
   commitChange(index, nextMark);
 }
 
@@ -270,7 +279,7 @@ function eraseSelected() {
     return;
   }
   if (board[selectedIndex] === EMPTY) {
-    setNotice('Rutan är tom', 'Välj en ruta med ett kryss eller en ring.', { tone: 'notice' });
+    setNotice('Rutan är tom', 'Välj en ruta med K, H, 0 eller 1.', { tone: 'notice' });
     return;
   }
   commitChange(selectedIndex, EMPTY);
@@ -289,9 +298,9 @@ function giveHint() {
   const mark = solution[index];
   const changed = commitChange(index, mark, { hint: true });
   if (changed && !won) {
-    setNotice('En ledtråd', `${cellName(index)} ska vara ${markName(mark)}.`, {
-      symbol: mark === X ? '×' : '○',
-      symbolTone: mark === X ? 'x' : 'o'
+    setNotice('En ledtråd', `${cellName(index)} ska vara ${mark}.`, {
+      symbol: mark,
+      symbolTone: markTone(mark)
     });
   }
 }
@@ -352,10 +361,10 @@ function restoreGame() {
     if (!raw) return false;
     const saved = JSON.parse(raw);
     const index = PUZZLES.findIndex((item) => item.id === saved.puzzleId);
-    if (saved.version !== 1 || index < 0 || !Array.isArray(saved.board) || saved.board.length !== SIZE * SIZE) {
+    if (saved.version !== SAVE_VERSION || index < 0 || !Array.isArray(saved.board) || saved.board.length !== SIZE * SIZE) {
       return false;
     }
-    if (saved.board.some((cell) => cell !== EMPTY && cell !== X && cell !== O)) return false;
+    if (saved.board.some((cell) => cell !== EMPTY && !MARKS.includes(cell))) return false;
     const savedGivens = rowsToBoard(PUZZLES[index].rows);
     const validGivens = savedGivens.every((cell, cellIndex) => !cell || saved.board[cellIndex] === cell);
     if (!validGivens || !Number.isInteger(saved.moves) || !Number.isInteger(saved.hintsUsed)) return false;
@@ -393,10 +402,11 @@ function handleBoardKeys(event) {
   }
 
   const key = event.key.toLowerCase();
-  if (key === 'x' || key === 'o') {
+  const mark = MARKS.find((item) => item.toLowerCase() === key);
+  if (mark) {
     event.preventDefault();
     selectedIndex = index;
-    commitChange(index, key === 'x' ? X : O);
+    commitChange(index, mark);
   }
   if (event.key === 'Backspace' || event.key === 'Delete') {
     event.preventDefault();
